@@ -1,5 +1,7 @@
 import Img from '@/components/ui/Img';
 import Icon from '@/components/ui/Icon';
+import Countdown from '@/components/ui/Countdown';
+import { EVENT } from '@/config/site';
 import { images } from '@/config/images';
 import styles from './HomeHero.module.css';
 
@@ -13,6 +15,7 @@ export default function HomeHero() {
         className={styles.banner}
         loading="eager"
       />
+      <Countdown target={EVENT.startISO} className={styles.liveCountdown} />
       <div className={styles.registerCard}>
         <p className={styles.priceLabel}>Price for any marathon category is</p>
         <p className={styles.price}>₹99</p>

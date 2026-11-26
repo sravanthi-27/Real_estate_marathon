@@ -18,6 +18,13 @@
   padding: 12px;
   border-radius: 8px;
   background: #fcfcfc;
+  transition: box-shadow .2s ease, border-color .2s ease;
+}
+
+.categories:hover,
+.routeCard:hover {
+  border-color: rgba(58, 26, 143, .2);
+  box-shadow: 0 10px 24px rgba(29, 11, 82, .1);
 }
 
 .sectionHeading,
@@ -57,6 +64,13 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   background: var(--color-white);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.category:hover {
+  transform: translateY(-3px);
+  border-color: rgba(58, 26, 143, .35);
+  box-shadow: 0 5px 12px rgba(29, 11, 82, .09);
 }
 
 .category::before {
@@ -147,6 +161,12 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.priceBar:hover {
+  border-color: rgba(58, 26, 143, .24);
+  box-shadow: 0 4px 12px rgba(29, 11, 82, .07);
 }
 
 .price {
@@ -206,10 +226,13 @@
   font-size:  calc(var(--content-font-scale) * .5rem);
   font-weight: var(--fw-semibold);
   text-transform: uppercase;
+  transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
 }
 
 .mapLink:hover {
   background: var(--color-primary);
+  box-shadow: 0 4px 10px rgba(29, 11, 82, .18);
+  transform: translateY(-2px);
 }
 
 .routeContent {
@@ -228,6 +251,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
+  transition: border-color .18s ease;
 }
 
 .mapImage {
@@ -240,6 +264,15 @@
 
 .mapImage :global(img) {
   transform: scale(1.04);
+  transition: transform .3s ease;
+}
+
+.mapFrame:hover {
+  border-color: rgba(58, 26, 143, .35);
+}
+
+.mapFrame:hover .mapImage :global(img) {
+  transform: scale(1.09);
 }
 
 .stats {
@@ -259,6 +292,12 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.stat:hover {
+  transform: translateX(2px);
+  box-shadow: 0 3px 8px rgba(29, 11, 82, .08);
 }
 
 .stat span {
@@ -343,5 +382,18 @@
 
   .priceBar a {
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .categories,
+  .routeCard,
+  .category,
+  .priceBar,
+  .mapLink,
+  .mapFrame,
+  .mapImage :global(img),
+  .stat {
+    transition: none;
   }
 }

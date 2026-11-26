@@ -47,10 +47,16 @@
   height: 77px;
   flex: 0 0 auto;
   background: transparent;
+  transition: transform .2s ease, filter .2s ease;
 }
 
 .logo img {
   object-fit: contain;
+}
+
+.logo:hover {
+  filter: drop-shadow(0 5px 7px rgba(29, 11, 82, .14));
+  transform: translateY(-3px) scale(1.04);
 }
 
 .group:nth-child(2) .logos {
@@ -97,5 +103,11 @@
   .group:nth-child(3) .logo {
     width: 89px;
     height: 55px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo {
+    transition: none;
   }
 }

@@ -8,7 +8,7 @@ export const SITE = {
 };
 
 export const EVENT = {
-  startISO: process.env.NEXT_PUBLIC_EVENT_DATE || '2026-12-20T05:00:00+05:30',
+  startISO: process.env.NEXT_PUBLIC_EVENT_DATE || '2027-03-07T05:00:00+05:30',
   timeLabel: '5:00 AM Onwards',
   venue: 'Gachibowli Stadium',
   city: 'Hyderabad, Telangana',

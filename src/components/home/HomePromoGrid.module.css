@@ -22,6 +22,14 @@
   padding: 21px 24px;
   border-radius: 13px;
   box-shadow: none;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.merch:hover,
+.highlights:hover,
+.expo:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(29, 11, 82, .12);
 }
 
 .heading {
@@ -66,6 +74,13 @@
   background: #fafbfe;
   padding: 6px 5px 4px;
   text-align: center;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.product:hover {
+  transform: translateY(-3px);
+  border-color: rgba(58, 26, 143, .35);
+  box-shadow: 0 6px 14px rgba(29, 11, 82, .1);
 }
 
 .productImage {
@@ -78,6 +93,11 @@
 
 .productImage img {
   object-fit: contain;
+  transition: transform .2s ease;
+}
+
+.product:hover .productImage img {
+  transform: scale(1.08);
 }
 
 .product strong {
@@ -108,6 +128,7 @@
   font-size:  calc(var(--content-font-scale) * .75rem);
   font-weight: var(--fw-semibold);
   text-transform: uppercase;
+  transition: transform .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease;
 }
 
 .outlineLink {
@@ -119,6 +140,8 @@
 .outlineLink:hover {
   background: var(--color-primary);
   color: var(--color-white);
+  box-shadow: 0 5px 12px rgba(58, 26, 143, .2);
+  transform: translateY(-2px);
 }
 
 .expo {
@@ -131,6 +154,7 @@
   border-radius: 13px;
   background: var(--color-primary-dark);
   color: var(--color-white);
+  transition: transform .2s ease, box-shadow .2s ease;
 }
 
 .kicker {
@@ -165,6 +189,13 @@
   font-size:  calc(var(--content-font-scale) * .69rem);
   line-height: 1.25;
   text-align: center;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.expoFeatures span:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, .3);
+  background: rgba(255, 255, 255, .06);
 }
 
 .expoFeatures svg {
@@ -182,6 +213,8 @@
 
 .expoLink:hover {
   background: var(--color-accent-dark);
+  box-shadow: 0 5px 12px rgba(242, 106, 33, .24);
+  transform: translateY(-2px);
 }
 
 .highlights h2 {
@@ -204,6 +237,13 @@
   border-radius: 9px;
   background: var(--color-white);
   text-align: center;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.highlight:hover {
+  transform: translateY(-3px);
+  border-color: rgba(58, 26, 143, .35);
+  box-shadow: 0 6px 14px rgba(29, 11, 82, .1);
 }
 
 .highlightImage {
@@ -217,6 +257,11 @@
   object-fit: cover;
   border-radius: 6px;
   background: #fafbfe;
+  transition: transform .2s ease;
+}
+
+.highlight:hover .highlightImage img {
+  transform: scale(1.06);
 }
 
 .highlight > span {
@@ -296,5 +341,20 @@
 
   .highlightGrid {
     gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .merch,
+  .highlights,
+  .expo,
+  .product,
+  .productImage img,
+  .outlineLink,
+  .expoFeatures span,
+  .expoLink,
+  .highlight,
+  .highlightImage img {
+    transition: none;
   }
 }
