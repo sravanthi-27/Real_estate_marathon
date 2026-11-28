@@ -112,6 +112,7 @@
 
 .register:hover {
   filter: brightness(.94);
+  box-shadow: 0 8px 18px rgba(242, 106, 33, .28);
 }
 
 .medical {

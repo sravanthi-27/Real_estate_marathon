@@ -13,6 +13,8 @@ function ImageContent({ src, alt, contain, loading }) {
     src={fallback ? src : optimizedSrc}
     alt={alt}
     loading={loading}
+    decoding="async"
+    fetchPriority={loading === 'eager' ? 'high' : 'auto'}
     onError={() => {
       if (!fallback && optimizedSrc !== src) setFallback(true);
       else setFailed(true);

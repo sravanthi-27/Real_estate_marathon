@@ -6,6 +6,7 @@
   background: #230b57;
   color: var(--color-white);
   box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(12px);
 }
 
 .inner.inner {
@@ -96,6 +97,11 @@
   display: none;
 }
 
+@keyframes menu-enter {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @media (max-width: 1100px) and (min-width: 821px) {
   .inner.inner {
     padding-right: 0;
@@ -163,6 +169,7 @@
 
   .nav.open {
     display: flex;
+    animation: menu-enter .18s ease-out;
   }
 
   .link {
@@ -180,4 +187,9 @@
     padding: .6rem 1rem;
     font-size: .82rem;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav.open { animation: none; }
+  .link, .header .cta { transition: none; }
 }
