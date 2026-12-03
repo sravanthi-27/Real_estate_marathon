@@ -2,6 +2,16 @@ import 'server-only';
 import { getAdminClient } from '../supabase';
 import { ApiError } from '../errors';
 
+export async function countNewContactEnquiries() {
+  const { count, error } = await getAdminClient()
+    .from('enquiries')
+    .select('id', { count: 'exact', head: true })
+    .eq('type', 'contact')
+    .eq('status', 'new');
+  if (error) throw new ApiError(500, 'Could not load new enquiry notifications.', error);
+  return count || 0;
+}
+
 export async function listAdminEnquiries({ type = '', status = '', search = '', page = 1, limit = 25 }) {
   const sb = getAdminClient();
   const safeLimit = Math.min(Math.max(Number(limit) || 25, 1), 100);
