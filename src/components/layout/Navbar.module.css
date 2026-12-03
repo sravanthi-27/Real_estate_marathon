@@ -99,6 +99,19 @@
   box-shadow: 0 3px 10px rgba(255, 107, 26, .2);
 }
 
+.header .logoutIcon {
+  flex: 0 0 42px;
+  width: 42px;
+  min-width: 42px;
+  min-height: 42px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.logoutIcon svg {
+  flex: none;
+}
+
 .burger {
   display: none;
   flex: 0 0 auto;
@@ -215,6 +228,14 @@
     margin-top: .75rem;
     padding: .6rem 1rem;
     font-size: .82rem;
+  }
+
+  .nav.open .mobileCta.logoutIcon {
+    width: 42px;
+    min-width: 42px;
+    min-height: 42px;
+    padding: 0;
+    border-radius: 50%;
   }
 }
 

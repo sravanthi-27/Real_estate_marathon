@@ -2,7 +2,7 @@ import {
   Activity, Ambulance, ArrowLeftRight, Award, Banknote, BadgeCheck, BookOpen, Briefcase, Building2, Calendar, CalendarPlus, Camera, Check, CheckCircle2, ChevronDown, ChevronLeft, Clock3, Coffee, Compass, Crown, Flame, GraduationCap, HardHat, House,
   ChevronRight, Clock, CreditCard, Download, Droplets, Dumbbell, Eye, Facebook, Filter, FileText, Flag, Footprints, Gift as GiftIcon, Globe, Handshake, Heart,
   Headset, HeartPulse, Info, Instagram, Landmark, Leaf, Lightbulb, Linkedin, Loader2, Lock, Mail, MapPin, Medal, Megaphone, Menu, MessageCircle, MessagesSquare, Monitor,
-  Mountain, Music2, Network, PanelsTopLeft, PartyPopper, Pencil, Phone, Plus, QrCode, Recycle, Rocket, Search, Send, Settings, Share2, Shield, ShieldCheck, ShoppingBag, Shirt, Smartphone, Sprout, Star, Stethoscope, TrafficCone,
+  Mountain, Music2, Network, PanelsTopLeft, PartyPopper, Pencil, Phone, Plus, QrCode, Recycle, Rocket, Search, Send, Settings, Share2, Shield, ShieldCheck, ShoppingBag, Shirt, Smartphone, Sprout, Star, Stethoscope, TrafficCone, LogOut,
   Store, Tags, Target, Ticket, Trash2, TreePine, TrendingUp, Trophy, Upload, UserRound, Users, Utensils, X, Youtube, AlertCircle, ArrowRight, Zap, Ribbon,
 } from 'lucide-react';
 
@@ -18,7 +18,7 @@ const ICONS = {
   'qr-code': QrCode, recycle: Recycle, rocket: Rocket, search: Search, 'shield-check': ShieldCheck, 'shopping-bag': ShoppingBag, shirt: Shirt,
   shield: Shield, smartphone: Smartphone, sprout: Sprout, star: Star, stethoscope: Stethoscope, store: Store, target: Target, ticket: Ticket, 'traffic-cone': TrafficCone,
   send: Send, share: Share2, tags: Tags, trash: Trash2, tree: TreePine, 'trending-up': TrendingUp, trophy: Trophy, upload: Upload, 'user-round': UserRound, users: Users, utensils: Utensils,
-  x: X, youtube: Youtube, alert: AlertCircle, 'arrow-right': ArrowRight, zap: Zap, gift: GiftIcon, ribbon: Ribbon,
+  x: X, youtube: Youtube, alert: AlertCircle, 'arrow-right': ArrowRight, zap: Zap, gift: GiftIcon, ribbon: Ribbon, 'log-out': LogOut,
 };
 
 export default function Icon({ name, size = 20, ...props }) {

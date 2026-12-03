@@ -4,7 +4,8 @@
 .status { border-radius: 999px; background: var(--color-green-soft); color: var(--color-green); padding: .35rem .65rem; font-size: var(--fs-xs); font-weight: var(--fw-semibold); }
 .identity { display: grid; text-align: right; }
 .identity small { color: var(--color-muted); text-transform: capitalize; }
-.logout { background: transparent; color: var(--color-primary); font-size: var(--fs-xs); font-weight: var(--fw-semibold); }
+.logout { display: grid; width: 36px; height: 36px; flex: 0 0 36px; place-items: center; border-radius: 50%; background: #ff6b1a; color: var(--color-white); transition: background .18s ease, box-shadow .18s ease; }
+.logout:hover { background: #e85d13; box-shadow: 0 3px 10px rgba(255, 107, 26, .2); }
 .logout:disabled { opacity: .65; cursor: wait; }
 .error { margin: 0; color: var(--color-danger); font-size: var(--fs-xs); }
 @media (max-width: 1024px) { .topbar { padding-left: 4.5rem; } }

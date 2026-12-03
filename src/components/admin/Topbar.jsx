@@ -3,6 +3,7 @@ import styles from './Topbar.module.css';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import Icon from '@/components/ui/Icon';
 import { ADMIN_TOPBAR_TEXT as TEXT } from '@/config/admin';
 
 export default function Topbar({ title, name, role }) {
@@ -35,8 +36,16 @@ export default function Topbar({ title, name, role }) {
       <div className={styles.user}>
         <span className={styles.status}>Live operations</span>
         <Link href="/admin/account" className={styles.identity}><strong>{name}</strong><small>{role}</small></Link>
-        <button type="button" className={styles.logout} onClick={logout} disabled={loggingOut} aria-busy={loggingOut}>
-          {loggingOut ? TEXT.loggingOut : TEXT.logout}
+        <button
+          type="button"
+          className={styles.logout}
+          onClick={logout}
+          disabled={loggingOut}
+          aria-busy={loggingOut}
+          aria-label={loggingOut ? TEXT.loggingOut : TEXT.logout}
+          title={loggingOut ? TEXT.loggingOut : TEXT.logout}
+        >
+          <Icon name={loggingOut ? 'loader' : 'log-out'} size={18} />
         </button>
       </div>
       {error && <p className={styles.error} role="alert">{error}</p>}

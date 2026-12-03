@@ -76,10 +76,27 @@ export default function Navbar() {
           {isSignedOut && <Link href="/login" onClick={() => setOpen(false)} className={cn(styles.link, isActive('/login') && styles.active)}>Login</Link>}
           {isSignedIn && <Link href="/profile" onClick={() => setOpen(false)} className={cn(styles.link, isActive('/profile') && styles.active)}>Profile</Link>}
           {isSignedOut && <Button href="/register" className={styles.mobileCta} onClick={() => setOpen(false)}>Register Now</Button>}
-          {isSignedIn && <Button className={styles.mobileCta} onClick={logout} disabled={loggingOut}>{loggingOut ? 'Logging out...' : 'Log out'}</Button>}
+          {isSignedIn && <Button
+            className={cn(styles.mobileCta, styles.logoutIcon)}
+            onClick={logout}
+            disabled={loggingOut}
+            aria-label={loggingOut ? 'Logging out' : 'Log out'}
+            title={loggingOut ? 'Logging out' : 'Log out'}
+          >
+            <Icon name={loggingOut ? 'loader' : 'log-out'} size={18} />
+          </Button>}
         </nav>
         {isSignedOut && <Button href="/register" size="sm" className={styles.cta}>Register Now</Button>}
-        {isSignedIn && <Button size="sm" className={styles.cta} onClick={logout} disabled={loggingOut}>{loggingOut ? 'Logging out...' : 'Log out'}</Button>}
+        {isSignedIn && <Button
+          size="sm"
+          className={cn(styles.cta, styles.logoutIcon)}
+          onClick={logout}
+          disabled={loggingOut}
+          aria-label={loggingOut ? 'Logging out' : 'Log out'}
+          title={loggingOut ? 'Logging out' : 'Log out'}
+        >
+          <Icon name={loggingOut ? 'loader' : 'log-out'} size={18} />
+        </Button>}
         <button className={styles.burger} onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-controls="main-navigation" aria-expanded={open}><Icon name={open ? 'x' : 'menu'} size={24} /></button>
       </div>
       {authError && <p className={styles.authError} role="alert">{authError}</p>}
