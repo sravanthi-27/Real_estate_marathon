@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "test": "vitest run",
+    "create-super-admin": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/create-super-admin.mjs",
     "start": "next start",
     "images": "node scripts/setup-images.mjs",
     "optimize-images": "node scripts/optimize-images.mjs"
@@ -13,13 +15,16 @@
     "@supabase/supabase-js": "^2.45.4",
     "lucide-react": "^0.454.0",
     "next": "14.2.35",
+    "otpauth": "^9.6.0",
     "pdf-lib": "^1.17.1",
+    "qrcode": "^1.5.4",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "server-only": "^0.0.1",
     "zod": "^3.23.8"
   },
   "devDependencies": {
-    "sharp": "^0.33.5"
+    "sharp": "^0.33.5",
+    "vitest": "^5.1.2"
   }
 }

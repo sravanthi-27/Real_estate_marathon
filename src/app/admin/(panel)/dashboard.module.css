@@ -1,0 +1,25 @@
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.dashboard { display: grid; gap: 1rem; }
+.loadError { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 1rem; color: var(--color-danger); background: var(--color-danger-soft); border-radius: var(--radius-md); }
+.loadError p, .loading { margin: 0; }
+.loading { color: var(--color-muted); }
+.statusRow { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.statusChip { border-radius: 999px; background: var(--color-green-soft); color: var(--color-green); padding: .35rem .65rem; font-size: var(--fs-xs); font-weight: var(--fw-semibold); text-transform: capitalize; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.card { background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: 1.15rem; }
+.card h2 { color: var(--color-primary-dark); font-size: var(--fs-md); margin-bottom: .75rem; }
+.wide { grid-column: span 2; }
+.categoryRow { display: grid; gap: .35rem; margin-bottom: .75rem; }
+.categoryRow > span, .breakdown, .pendingRow { display: flex; justify-content: space-between; gap: 1rem; }
+.breakdown, .pendingRow { border-top: 1px solid var(--color-border); padding: .5rem 0; }
+.progress { height: 8px; overflow: hidden; border-radius: 999px; background: var(--color-surface-2); }
+.progress span { display: block; height: 100%; border-radius: 999px; background: var(--color-accent); }
+.chart { height: 180px; display: flex; align-items: flex-end; gap: 4px; border-bottom: 1px solid var(--color-border); }
+.bar { flex: 1; height: 100%; display: flex; align-items: flex-end; }
+.bar span { width: 100%; background: var(--color-accent); border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+.categoryCard { grid-column: span 2; min-height: 160px; background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: 1.15rem; }
+.categoryCard h2 { color: var(--color-primary-dark); font-size: var(--fs-md); margin-bottom: .75rem; }
+.categoryRow { display: flex; justify-content: space-between; border-top: 1px solid var(--color-border); padding: .5rem 0; }
+@media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .kpis, .grid { grid-template-columns: 1fr; } .wide { grid-column: span 1; } }

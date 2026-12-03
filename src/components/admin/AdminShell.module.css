@@ -1,0 +1,7 @@
+.shell { min-height: 100vh; background: var(--color-surface); }
+.main { min-height: 100vh; margin-left: var(--admin-sidebar-w); }
+.content { padding: 1.5rem; }
+@media (max-width: 1024px) {
+  .main { margin-left: 0; }
+  .content { padding: 1rem; }
+}

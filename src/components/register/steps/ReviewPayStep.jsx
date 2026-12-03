@@ -21,7 +21,7 @@ import { apiPost } from '@/lib/api/client';
 import { openRazorpay } from '@/lib/api/razorpay';
 import styles from './steps.module.css';
 
-export default function ReviewPayStep({ goToStep, onBack }) {
+export default function ReviewPayStep({ goToStep, onBack, pricing }) {
   const router = useRouter();
   const { data, update, setField, account, setAccount } = useRegistration();
   const [declErrors, setDeclErrors] = useState({});
@@ -32,7 +32,7 @@ export default function ReviewPayStep({ goToStep, onBack }) {
 
   const { personal: p, family, community: c, medical, declarations } = data;
   const cat = CATEGORIES.find((x) => x.id === p.category);
-  const fees = buildFees({ category: p.category, familyCount: family.members.length });
+  const fees = buildFees({ category: p.category, familyCount: family.members.length }, pricing);
   const communityName = c.skip ? 'Individual runner' : (c.communityName === COMMUNITY_OTHER ? c.customCommunityName : c.communityName);
   const pacer = PACER_GROUPS.find((item) => item.value === data.running.pacerGroup);
   const stepIndex = (id) => STEPS.findIndex((s) => s.id === id);

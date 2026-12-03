@@ -1,0 +1,298 @@
+export const ADMIN_ROLES = {
+  super_admin: 'Super Admin',
+  admin: 'Admin',
+  volunteer: 'Volunteer',
+};
+
+export const ROLES = ADMIN_ROLES;
+
+export const PERMISSIONS = {
+  'self:read': ['super_admin', 'admin', 'volunteer'],
+  'registrations:read': ['super_admin', 'admin'],
+  'registrations:edit': ['super_admin', 'admin'],
+  'registrations:cancel': ['super_admin', 'admin'],
+  'registrations:refund': ['super_admin'],
+  'registrations:manual_confirm': ['super_admin'],
+  'payments:read': ['super_admin', 'admin'],
+  'payments:reconcile': ['super_admin', 'admin'],
+  'enquiries:manage': ['super_admin', 'admin'],
+  'exports:read': ['super_admin', 'admin'],
+  'checkin': ['super_admin', 'admin', 'volunteer'],
+  'event_settings': ['super_admin'],
+  'users:manage': ['super_admin'],
+  'audit:read': ['super_admin'],
+};
+
+export const ADMIN_NAV = [
+  { label: 'Dashboard', href: '/admin', icon: 'panels-top-left', permission: 'registrations:read' },
+  { label: 'Registrations', href: '/admin/registrations', icon: 'users', permission: 'registrations:read' },
+  { label: 'Payments', href: '/admin/payments', icon: 'credit-card', permission: 'payments:read' },
+  { label: 'Enquiries', href: '/admin/enquiries', icon: 'messages-square', permission: 'enquiries:manage' },
+  { label: 'Newsletter', href: '/admin/newsletter', icon: 'mail', permission: 'exports:read' },
+  { label: 'Check-in', href: '/admin/checkin', icon: 'qr-code', permission: 'checkin' },
+  { label: 'Exports', href: '/admin/exports', icon: 'download', permission: 'exports:read' },
+  { label: 'Event settings', href: '/admin/settings', icon: 'settings', permission: 'event_settings' },
+  { label: 'Users & roles', href: '/admin/users', icon: 'shield', permission: 'users:manage' },
+  { label: 'Audit log', href: '/admin/audit', icon: 'file-text', permission: 'audit:read' },
+  { label: 'My account', href: '/admin/account', icon: 'user-round', permission: 'checkin' },
+];
+
+export const ADMIN_TEXT = {
+  loginTitle: 'Admin sign in',
+  loginSubtitle: 'Real Estate Marathon operations',
+  email: 'Email address',
+  password: 'Password',
+  signIn: 'Sign in',
+  signingIn: 'Signing in...',
+  verifyCode: 'Verify code',
+  verifying: 'Verifying...',
+  twoFactorTitle: 'Two-factor verification',
+  twoFactorPrompt: 'Enter an authenticator code or an unused recovery code.',
+  twoFactorCode: 'Authenticator or recovery code',
+  useDifferentAccount: 'Use a different account',
+};
+
+export const ADMIN_USERS_TEXT = {
+  inviteTitle: 'Invite administrator',
+  fullName: 'Full name',
+  email: 'Email',
+  role: 'Role',
+  invite: 'Invite',
+  user: 'User',
+  status: 'Status',
+  lastLogin: 'Last login',
+  actions: 'Actions',
+  loading: 'Loading users...',
+  active: 'Active',
+  inactive: 'Inactive',
+  activate: 'Activate',
+  deactivate: 'Deactivate',
+  forceLogout: 'Force logout',
+  resetTotp: 'Reset 2FA',
+  resetPassword: 'Reset password',
+  twoFactorEnabled: '2FA enabled',
+  temporaryPassword: 'One-time temporary password',
+  copy: 'Copy',
+  copied: 'Copied.',
+  dismiss: 'Dismiss',
+  passwordCopied: 'Temporary password copied.',
+  inviteSuccess: 'Administrator invited. Copy the temporary password now; it will not be shown again.',
+  resetSuccess: 'Password reset. Copy the temporary password now; it will not be shown again.',
+  confirmTitle: 'Confirm user action',
+  roleUpdated: 'User updated.',
+  actionFailed: 'User action failed.',
+  passwordResetFailed: 'Could not reset password.',
+  inviteFailed: 'Could not invite administrator.',
+  logoutSuccess: 'All sessions for the user were ended.',
+  totpResetSuccess: 'Two-factor authentication was reset.',
+};
+
+export const ADMIN_ACCOUNT_TEXT = {
+  changePassword: 'Change password',
+  currentPassword: 'Current password',
+  newPassword: 'New password (12+ characters)',
+  changePasswordButton: 'Change password',
+  changingPassword: 'Changing password...',
+  passwordChanged: 'Password changed. Other sessions were signed out.',
+  totpTitle: 'Two-factor authentication',
+  totpRequired: 'Two-factor authentication must be enabled before continuing.',
+  totpEnabled: 'Two-factor authentication is enabled.',
+  setupTotp: 'Set up authenticator',
+  settingUpTotp: 'Preparing setup...',
+  authenticatorSecret: 'Manual authenticator key',
+  authenticatorCode: 'Authenticator code',
+  confirmTotp: 'Confirm setup',
+  confirmingTotp: 'Confirming...',
+  totpConfirmed: 'Two-factor authentication confirmed. Save these recovery codes now.',
+  recoveryCodes: 'Recovery codes (each can be used once)',
+  copyRecoveryCodes: 'Copy recovery codes',
+  recoveryCopied: 'Recovery codes copied.',
+  activeSessions: 'Active sessions',
+  logoutOtherSessions: 'Log out other sessions',
+  loggingOutOtherSessions: 'Logging out other sessions...',
+  sessionLoggedOut: 'Other sessions were signed out.',
+  unknownIp: 'Unknown IP',
+  unknownBrowser: 'Unknown browser',
+  lastSeen: 'Last seen',
+  setupError: 'Could not load account security settings.',
+  error: 'Account action failed.',
+};
+
+export const ADMIN_TOPBAR_TEXT = {
+  logout: 'Log out',
+  loggingOut: 'Logging out...',
+  logoutError: 'Could not log out. Please try again.',
+};
+
+export const ADMIN_PAYMENT_TEXT = {
+  reconciliationStarted: 'Reconciliation in progress...',
+  reconciliationFailed: 'Reconciliation failed.',
+  reconciling: 'Reconciling...',
+  reconciliationMore: 'More payments remain; run the next batch to continue.',
+  reconcileNextBatch: 'Reconcile next batch',
+};
+
+export const ADMIN_SETTINGS_TEXT = {
+  idProofRetentionDays: 'ID-proof retention after event (days)',
+  retentionHelp: 'ID proofs are deleted after the event date plus this retention period.',
+  riskyRetentionChange: 'Shortening the ID-proof retention period is a risky privacy change and requires a reason.',
+  riskyOperationalChange: 'Force closing registration, maintenance mode, or reducing capacity below the confirmed count can affect operations.',
+};
+
+export const ADMIN_REGISTRATION_TEXT = {
+  emailSent: 'Email sent.',
+  emailFailed: 'Email failed.',
+  emailNotConfigured: 'Email provider is not configured.',
+  roleLoadFailed: 'Could not verify admin permissions.',
+  receiptButton: 'Regenerate receipt PDF',
+  receiptTitle: 'Regenerate registration receipt',
+  receiptMessage: 'Generate and download a fresh receipt for this confirmed registration. This action is audited.',
+  receiptDownloaded: 'Receipt downloaded.',
+  manualConfirmTitle: 'Manually confirm payment',
+  manualConfirmMessage: 'Confirm only after verifying the external payment record.',
+  paymentReference: 'External bank or cash receipt reference',
+  refundTitle: 'Refund payment',
+  refundMessage: 'This will issue a refund and cancel the registration. The bib remains reserved.',
+  anonymiseTitle: 'Delete runner data',
+  anonymiseMessage: 'This permanently deletes stored documents and anonymises runner data. Payment and bib records are retained.',
+  actionReason: 'Enter the reason for this audited action.',
+  cancelTitle: 'Cancel registration',
+  cancelButton: 'Cancel registration',
+  editTitle: 'Edit registration',
+  editButton: 'Save changes',
+  manualConfirmButton: 'Confirm payment',
+  manualConfirmAction: 'Manual confirm',
+  refundButton: 'Issue refund',
+  anonymiseButton: 'Delete runner data',
+  refundAction: 'Refund payment',
+  deleteRunnerAction: 'Delete runner data',
+};
+
+export const ADMIN_EXPORT_TEXT = {
+  bibTimingHeaders: ['Bib', 'Reference', 'Name', 'Participant type', 'Category', 'Wave', 'Reporting time', 'Start time', 'Status'],
+};
+
+export const ADMIN_STATUS_TEXT = {
+  forbiddenTitle: 'Access denied',
+  forbiddenMessage: 'Your admin role does not have permission to open this page.',
+  notFoundTitle: 'Admin page not found',
+  notFoundMessage: 'The page you requested does not exist in the admin panel.',
+  errorTitle: 'Something went wrong',
+  errorMessage: 'The admin page could not be displayed. Try again or return to the dashboard.',
+  tryAgain: 'Try again',
+  account: 'Back to account',
+};
+
+export const ADMIN_AUDIT_TEXT = {
+  admin: 'Admin',
+  allAdmins: 'All admins',
+  action: 'Action',
+  actionPlaceholder: 'Filter by action',
+  entity: 'Entity',
+  entityPlaceholder: 'Filter by entity',
+  from: 'From',
+  to: 'To',
+  page: 'Page',
+  previous: 'Previous',
+  next: 'Next',
+  loading: 'Loading audit log...',
+  empty: 'No audit entries found.',
+  before: 'Before',
+  after: 'After',
+  details: 'Details',
+  expand: 'Expand details',
+  collapse: 'Hide details',
+  system: 'System',
+  paginationLabel: 'Audit log pagination',
+  loadError: 'Could not load audit log.',
+  adminFilterError: 'Could not load admin filters.',
+};
+
+export const ADMIN_DASHBOARD_TEXT = {
+  loadError: 'Could not load dashboard data.',
+  loading: 'Loading dashboard data...',
+  retry: 'Try again',
+};
+
+export const ADMIN_ENQUIRY_TYPES = [
+  { value: 'contact', label: 'Contact' },
+  { value: 'sponsor', label: 'Sponsors' },
+  { value: 'expo_stall', label: 'Expo stall' },
+  { value: 'volunteer', label: 'Volunteer' },
+  { value: 'community_register', label: 'Community' },
+  { value: 'kit_sponsor', label: 'Kit sponsor' },
+  { value: 'corporate_kit', label: 'Corporate kit' },
+  { value: 'merch_order', label: 'Merchandise' },
+];
+
+export const ADMIN_ENQUIRIES_TEXT = {
+  title: 'Enquiries',
+  search: 'Search enquiries',
+  searchButton: 'Search',
+  status: 'Status',
+  allStatuses: 'All statuses',
+  loading: 'Loading enquiries...',
+  empty: 'No enquiries found.',
+  select: 'Select an enquiry',
+  notes: 'Internal notes',
+  assignee: 'Assign to admin',
+  unassigned: 'Unassigned',
+  start: 'Mark in progress',
+  resolve: 'Resolve',
+  spam: 'Mark spam',
+  saveNotes: 'Save notes',
+  reply: 'Reply by email',
+  enquiry: 'Enquiry',
+  messageTitle: 'Message',
+  orderDetails: 'Order details',
+  submittedDetails: 'Submitted details',
+  updated: 'Enquiry updated.',
+  assigneesError: 'Could not load admin assignees.',
+};
+
+export const ADMIN_ENQUIRY_STATUSES = [
+  { value: 'new', label: 'New' },
+  { value: 'in_progress', label: 'In progress' },
+  { value: 'resolved', label: 'Resolved' },
+  { value: 'spam', label: 'Spam' },
+];
+
+export const ADMIN_CHECKIN_TEXT = {
+  title: 'Check-in',
+  searchLabel: 'Bib, reference, or mobile',
+  search: 'Search',
+  searching: 'Searching...',
+  searchButton: 'Search',
+  scan: 'Scan QR code',
+  stopScan: 'Stop scanning',
+  scannerLabel: 'QR code camera scanner',
+  scanUnsupported: 'QR scanning is not supported on this device. Search manually instead.',
+  cameraUnavailable: 'Camera access was unavailable. Search manually instead.',
+  timeout: 'The request timed out. Retry when the connection is ready.',
+  unconfirmed: 'This registration is not confirmed. Kit collection and check-in are unavailable.',
+  noResult: 'No runner found.',
+  noConfirmedResult: 'No confirmed runner found.',
+  kit: 'Mark kit collected',
+  kitDone: 'Kit collected',
+  checkin: 'Check in',
+  checkedIn: 'Checked in',
+  retry: 'Retry check-in update',
+  noBib: 'No bib',
+  bib: 'Bib',
+  admin: 'Admin',
+  handledBy: 'Handled by',
+  alreadyRecorded: 'Already recorded by',
+  checkinUpdated: 'Check-in updated.',
+  reference: 'Reference',
+};
+
+export const ADMIN_NEWSLETTER_TEXT = {
+  title: 'Newsletter subscribers',
+  search: 'Search by email',
+  searchButton: 'Search',
+  email: 'Email',
+  subscribed: 'Subscribed',
+  export: 'Export CSV',
+  loading: 'Loading subscribers...',
+  empty: 'No subscribers found.',
+};

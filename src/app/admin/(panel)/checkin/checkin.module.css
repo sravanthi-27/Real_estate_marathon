@@ -1,0 +1,28 @@
+.page { max-width: 760px; }
+.title { margin-bottom: 1rem; color: var(--color-primary-dark); font-family: var(--font-heading); font-size: var(--fs-xl); }
+.search { display: grid; gap: .5rem; margin-bottom: 1rem; }
+.search label { color: var(--color-primary-dark); font-weight: var(--fw-semibold); }
+.searchControls { display: grid; grid-template-columns: 1fr auto auto; gap: .75rem; }
+.search input { min-height: 52px; border: 2px solid var(--color-primary); border-radius: var(--radius-md); padding: .75rem 1rem; font-size: var(--fs-md); }
+.message { margin-bottom: 1rem; padding: .75rem; border-radius: var(--radius-sm); background: var(--color-info-soft); color: var(--color-info); }
+.warning { margin: .75rem 1rem; padding: .75rem; border-radius: var(--radius-sm); background: var(--color-warning-soft); color: var(--color-warning); }
+.scanner { display: block; width: 100%; max-height: 60vh; margin-bottom: 1rem; border-radius: var(--radius-md); background: var(--color-primary-dark); object-fit: cover; }
+.results { display: grid; gap: 1rem; }
+.runner { background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); overflow: hidden; }
+.runner header { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem; background: var(--color-primary-dark); color: var(--color-white); }
+.runner header strong, .runner header small { display: block; }
+.runner header span { align-self: start; border-radius: 999px; background: var(--color-accent); padding: .25rem .55rem; font-size: var(--fs-xs); }
+.person { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1rem; padding: 1rem; border-bottom: 1px solid var(--color-border); }
+.person:last-child { border-bottom: 0; }
+.person strong, .person small { display: block; }
+.person small { color: var(--color-muted); }
+.actions { display: grid; gap: .5rem; }
+.action { min-height: 44px; min-width: 150px; border: 1px solid var(--color-primary); border-radius: var(--radius-sm); background: var(--color-white); color: var(--color-primary); font-weight: var(--fw-semibold); }
+.action.done { border-color: var(--color-green); background: var(--color-green-soft); color: var(--color-green); }
+.action:disabled { cursor: default; }
+@media (max-width: 600px) {
+  .searchControls { grid-template-columns: 1fr; }
+  .person { grid-template-columns: 1fr; }
+  .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .action { min-width: 0; }
+}

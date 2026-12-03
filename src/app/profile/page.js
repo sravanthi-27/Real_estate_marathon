@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Button from '@/components/ui/Button';
-import { apiGet, apiPost } from '@/lib/api/client';
+import { apiGet } from '@/lib/api/client';
 import { formatDate, formatINR } from '@/lib/utils';
 import styles from '../login/profile.module.css';
 
@@ -10,7 +10,6 @@ export default function ProfilePage() {
   const router = useRouter();
   const [dashboard, setDashboard] = useState(null);
   const [error, setError] = useState('');
-  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -23,18 +22,6 @@ export default function ProfilePage() {
     });
     return () => { active = false; };
   }, [router]);
-
-  async function logout() {
-    setBusy(true);
-    setError('');
-    try {
-      await apiPost('/api/profile', {});
-      router.replace('/login');
-    } catch (e) {
-      setError(e.message || 'Could not log out. Please try again.');
-      setBusy(false);
-    }
-  }
 
   if (!dashboard && !error) {
     return <section className={`section ${styles.section}`}><div className={`container ${styles.container}`}><p className={styles.loading}>Loading your profile...</p></div></section>;
@@ -51,7 +38,6 @@ export default function ProfilePage() {
                 <h1>Hello, {dashboard.profile.name}</h1>
                 <p>{dashboard.profile.email}</p>
               </div>
-              <Button variant="ghost" onClick={logout} disabled={busy}>{busy ? 'Logging out...' : 'Log out'}</Button>
             </header>
 
             <div className={styles.dashboardIntro}>

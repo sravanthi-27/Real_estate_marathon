@@ -12,15 +12,14 @@ import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
 import { useRegistration } from '../RegistrationProvider';
 import { CATEGORIES, FAMILY_RELATIONSHIPS, GENDERS, TSHIRT_SIZES } from '@/config/registration';
-import { PRICING } from '@/lib/pricing';
-import { ageFromDob, formatDate, uid } from '@/lib/utils';
+import { ageFromDob, formatDate, formatINR, uid } from '@/lib/utils';
 import { familyMemberSchema } from '@/lib/validation/registration';
 import { validate } from '@/lib/validation/utils';
 import styles from './steps.module.css';
 
 const blank = () => ({ id: uid(), fullName: '', relationship: '', dob: '', gender: '', category: '', tshirtSize: '', bibName: '', photoPath: '', photoName: '' });
 
-export default function FamilyStep({ errors }) {
+export default function FamilyStep({ errors, pricing }) {
   const { data, update } = useRegistration();
   const members = data.family.members;
   const [draft, setDraft] = useState(blank);
@@ -28,7 +27,7 @@ export default function FamilyStep({ errors }) {
   const [editing, setEditing] = useState(false);
   const set = (patch) => { setDraft((d) => ({ ...d, ...patch })); setDraftErrors({}); };
   const age = ageFromDob(draft.dob);
-  const included = PRICING.includedFamilyMembers;
+  const included = pricing.includedFamilyMembers;
   const familyLimitReached = members.length >= 8 && !editing;
 
   function save() {
@@ -48,15 +47,15 @@ export default function FamilyStep({ errors }) {
       <p className={styles.sub}>Add immediate family members who will run with you. You can skip this step.</p>
 
       <div className={styles.familyPassBanner}>
-        <span className={styles.familyPassPrice}>₹{PRICING.baseFamilyPassPaise / 100}</span>
+        <span className={styles.familyPassPrice}>{formatINR(pricing.baseFamilyPassPaise)}</span>
         <div className={styles.familyPassContent}>
           <div className={styles.familyPassHeading}>
-            <strong>Family Squad Pass (Flat ₹{PRICING.baseFamilyPassPaise / 100})</strong>
-            <span>Up to {included + 1} co-runners included</span>
+            <strong>Family Squad Pass (Flat {formatINR(pricing.baseFamilyPassPaise)})</strong>
+            <span>Up to {included} family members included</span>
           </div>
           <p>
             One flat pass covers your registration and up to {included} immediate family members at no extra fee.
-            Each runner gets an official dry-fit jersey, personalized RFID bib, finisher medal, and post-run breakfast.
+            Additional family members cost {formatINR(pricing.extraMemberPaise)} each. Each runner gets an official dry-fit jersey, personalized RFID bib, finisher medal, and post-run breakfast.
           </p>
         </div>
       </div>

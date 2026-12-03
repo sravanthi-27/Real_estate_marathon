@@ -58,7 +58,7 @@ Open `public/images/IMAGES.md` for the exact file names. Until a file exists a p
 
 ## 6. Things to edit before launch (placeholders)
 - Event date: `NEXT_PUBLIC_EVENT_DATE` in `.env.local`; venue/contact/socials in `src/config/site.js`
-- Registration price: `src/lib/pricing.js` (Rs 99 flat family pass, 5 members included, Rs 99 per extra member)
+- Registration price: `/admin/settings`; `src/lib/pricing.js` provides fallback defaults (Rs 99 flat family pass, 5 members included, Rs 99 per extra member)
 - Category start times / waves: `src/config/registration.js`
 - Sponsorship and merchandise prices, sponsor names, communities, leaderboard numbers: `src/data/*.js`
 - Colors / fonts: `src/styles/styles.css`
@@ -74,7 +74,79 @@ Open `public/images/IMAGES.md` for the exact file names. Until a file exists a p
 | Storage `registration-docs` (private) | photo, ID proof, medical certificate |
 
 ## 8. Not included yet
-- Admin dashboard (view data in Supabase Table Editor for now)
-- Confirmation emails / SMS / WhatsApp (add a mailer in `server/services` after payment is confirmed)
 - Merchandise online payment (orders are sent as requests)
-- Rate limiting is in-memory; use Upstash Redis or similar when deploying to serverless
+
+## 9. Super Admin setup
+Run the additive Supabase files:
+```bash
+# Supabase SQL Editor:
+# 1. run supabase/schema.sql
+# 2. run supabase/admin.sql
+```
+
+Configure the server-only admin credentials in `.env.local`:
+```env
+ADMIN_ENCRYPTION_KEY=<unique random 32-byte secret>
+CRON_SECRET=<long random secret>
+UPSTASH_REDIS_REST_URL=https://YOUR-DATABASE.upstash.io
+UPSTASH_REDIS_REST_TOKEN=<upstash rest token>
+ADMIN_ALLOWED_ORIGINS=https://YOUR-DOMAIN
+MAIL_PROVIDER=resend
+RESEND_API_KEY=<resend api key>
+SENDGRID_API_KEY=
+MAIL_FROM="Real Estate Marathon <noreply@YOUR-DOMAIN>"
+```
+Use either `MAIL_PROVIDER=resend` with `RESEND_API_KEY`, or `MAIL_PROVIDER=sendgrid` with `SENDGRID_API_KEY`. Leave `MAIL_PROVIDER` unset to make delivery a no-op. Both providers use `MAIL_FROM`. Generate unique secrets; for example:
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+```
+Set `ADMIN_ALLOWED_ORIGINS` to a comma-separated list of trusted origins only when admin requests genuinely use a different origin; entries must be origins without paths. Same-host Origin/Host validation remains enabled. Production must have Upstash credentials; the in-memory limiter is a development fallback.
+
+Create the first Super Admin (the script prompts for credentials; `ADMIN_EMAIL` and `ADMIN_PASSWORD` can also be supplied in the environment):
+```bash
+npm run create-super-admin
+# or set ADMIN_EMAIL and ADMIN_PASSWORD in the shell first
+```
+The command loads `.env` and `.env.local` from the project root; shell environment variables take precedence. It uses Node's `--env-file-if-exists` option (Node.js 22.9+).
+
+Admin routes:
+```text
+/admin/login
+/admin
+/admin/registrations
+/admin/payments
+/admin/enquiries
+/admin/newsletter
+/admin/checkin
+/admin/exports
+/admin/settings
+/admin/users
+/admin/audit
+/admin/account
+/admin/forbidden
+```
+
+Admin roles:
+- `super_admin`: all admin capabilities, including user management, event settings, refunds, manual payment confirmation, audit, and runner-data deletion. TOTP setup is mandatory.
+- `admin`: registration/payment viewing and reconciliation, enquiries, newsletter, exports, and check-in. No user management, settings, refunds, or manual payment confirmation.
+- `volunteer`: check-in only; contact details are masked.
+
+Admin API routes are under `/api/admin/*`. Phase 7 adds/uses:
+```text
+POST /api/admin/registrations/[id]/resend
+POST /api/admin/registrations/[id]/anonymise
+POST /api/admin/registrations/[id]/receipt
+GET  /api/cron/delete-id-proofs
+```
+The cleanup cron requires `Authorization: Bearer CRON_SECRET`. Payment webhooks remain at `/api/payments/webhook`; public registration, enquiry, newsletter, upload, and payment POST routes are rate-limited.
+
+## 10. Operations
+- Vercel Cron expires pending registrations every 5 minutes.
+- Vercel Cron reconciles stale payments every 15 minutes.
+- Vercel Cron deletes expired ID proofs daily at 02:00 UTC in batches (up to 5,000 per run). The default retention is 90 days after the event day and is configurable in `/admin/settings`; the event date plus one day and the configured retention period determines eligibility. If the cron reports `hasMore: true`, remaining proofs are handled by later daily runs.
+- Refund bib numbers remain reserved to prevent reuse.
+- Super Admin **Delete runner data** anonymises runner and family PII and removes photos and ID proofs from Storage while retaining payments and bib numbers.
+- Confirmation, cancellation, and refund emails use branded templates through Resend or SendGrid. Mail delivery failures do not undo payment or registration changes; the registration drawer reports resend failures. With no provider configured, sending is a no-op.
+- Server error logs are structured and include a request ID; they omit runner PII and raw provider/error messages.
+- Run `npm test` for unit tests and `npm run build` before deployment.
+- See `docs/admin-qa.md` for the manual QA checklist.

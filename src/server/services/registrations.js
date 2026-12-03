@@ -5,11 +5,13 @@ import { accountRegistrationSchema } from '@/lib/validation/registration';
 import { buildFees } from '@/lib/pricing';
 import { CATEGORIES, COMMUNITY_OTHER } from '@/config/registration';
 import { createOrGetProfile } from './profiles';
+import { assertRegistrationAllowed } from './eventSettings';
 
 export async function createRegistration(input) {
   const { password, ...data } = accountRegistrationSchema.parse(input);
   const { personal: p, family, community, medical, running, declarations } = data;
-  const { totalPaise } = buildFees({ category: p.category, familyCount: family.members.length });
+  const settings = await assertRegistrationAllowed(p.category);
+  const { totalPaise } = buildFees({ category: p.category, familyCount: family.members.length }, settings.pricing);
   const profile = await createOrGetProfile({ email: p.email, fullName: p.fullName, password });
 
   const communityRecord = community.skip
@@ -17,36 +19,54 @@ export async function createRegistration(input) {
     : { ...community, communityName: community.communityName === COMMUNITY_OTHER ? community.customCommunityName : community.communityName };
 
   const sb = getAdminClient();
-  const { data: reg, error } = await sb
-    .from('registrations')
-    .insert({
-      profile_id: profile.id,
-      full_name: p.fullName, gender: p.gender, date_of_birth: p.dob, blood_group: p.bloodGroup, nationality: p.nationality,
-      category: p.category, tshirt_size: p.tshirtSize, bib_name: p.bibName || null,
-      mobile: p.mobile, alt_mobile: p.altMobile || null, email: p.email.toLowerCase(),
-      address_line1: p.addressLine1, society_name: p.society || null, pincode: p.pincode, city: p.city, state: p.state,
-      emergency_name: p.emergencyName, emergency_mobile: p.emergencyMobile, emergency_relationship: p.emergencyRelationship,
-      photo_path: p.photoPath, id_proof_path: p.idProofPath,
-      community: communityRecord, medical, running,
-      declarations: { ...declarations, acceptedAt: new Date().toISOString() },
-      amount_paise: totalPaise,
-    })
-    .select('id, reference, access_token, amount_paise')
-    .single();
-  if (error) throw new ApiError(500, 'Could not create your registration. Please try again.', error);
-
-  if (family.members.length) {
-    const rows = family.members.map((m) => ({
-      registration_id: reg.id, full_name: m.fullName, relationship: m.relationship, date_of_birth: m.dob,
-      gender: m.gender, category: m.category, tshirt_size: m.tshirtSize, bib_name: m.bibName || null,
-      photo_path: m.photoPath || null,
-    }));
-    const { error: famError } = await sb.from('family_members').insert(rows);
-    if (famError) {
-      await sb.from('registrations').delete().eq('id', reg.id); // keep data consistent
-      throw new ApiError(500, 'Could not save family members. Please try again.', famError);
-    }
+  const registration = {
+    profile_id: profile.id,
+    full_name: p.fullName,
+    gender: p.gender,
+    date_of_birth: p.dob,
+    blood_group: p.bloodGroup,
+    nationality: p.nationality,
+    category: p.category,
+    tshirt_size: p.tshirtSize,
+    bib_name: p.bibName || null,
+    mobile: p.mobile,
+    alt_mobile: p.altMobile || null,
+    email: p.email.toLowerCase(),
+    address_line1: p.addressLine1,
+    society_name: p.society || null,
+    pincode: p.pincode,
+    city: p.city,
+    state: p.state,
+    emergency_name: p.emergencyName,
+    emergency_mobile: p.emergencyMobile,
+    emergency_relationship: p.emergencyRelationship,
+    photo_path: p.photoPath,
+    id_proof_path: p.idProofPath,
+    community: communityRecord,
+    medical,
+    running,
+    declarations: { ...declarations, acceptedAt: new Date().toISOString() },
+    amount_paise: totalPaise,
+  };
+  const familyRows = family.members.map((member) => ({
+    full_name: member.fullName,
+    relationship: member.relationship,
+    date_of_birth: member.dob,
+    gender: member.gender,
+    category: member.category,
+    tshirt_size: member.tshirtSize,
+    bib_name: member.bibName || null,
+    photo_path: member.photoPath || null,
+  }));
+  const { data: reg, error } = await sb.rpc('create_registration_with_family', {
+    p_registration: registration,
+    p_family: familyRows,
+  });
+  if (error) {
+    if (error.message?.includes('sold_out')) throw new ApiError(409, 'This category is sold out.');
+    throw new ApiError(500, 'Could not create your registration. Please try again.', error);
   }
+  if (!reg) throw new ApiError(500, 'Could not create your registration. Please try again.');
   return { id: reg.id, reference: reg.reference, token: reg.access_token, amountPaise: reg.amount_paise };
 }
 

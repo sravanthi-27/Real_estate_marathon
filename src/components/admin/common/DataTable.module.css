@@ -1,0 +1,17 @@
+.wrap { overflow-x: auto; background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
+.table { width: 100%; border-collapse: collapse; }
+.table th { position: sticky; top: 0; background: var(--color-surface); color: var(--color-primary-dark); text-align: left; font-size: var(--fs-xs); }
+.table th button { background: transparent; color: inherit; font-weight: var(--fw-bold); }
+.table th, .table td { padding: .75rem; border-bottom: 1px solid var(--color-border); }
+.table tbody tr { cursor: pointer; }
+.table tbody tr:hover { background: var(--color-surface); }
+.loading { display: grid; gap: .5rem; padding: .75rem; }
+.cards { display: none; }
+@media (max-width: 700px) {
+  .table { display: none; }
+  .cards { display: grid; gap: .65rem; padding: .75rem; }
+  .card { display: grid; gap: .45rem; width: 100%; background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: .85rem; text-align: left; }
+  .cardTitle { justify-self: start; color: var(--color-primary-dark); font-weight: var(--fw-bold); text-align: left; }
+  .card > span { display: grid; grid-template-columns: 100px 1fr; color: var(--color-text); font-size: var(--fs-xs); }
+  .card small { color: var(--color-muted); }
+}

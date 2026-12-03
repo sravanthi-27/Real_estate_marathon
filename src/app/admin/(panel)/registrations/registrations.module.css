@@ -1,0 +1,23 @@
+.toolbar { display: grid; grid-template-columns: minmax(240px, 2fr) repeat(2, minmax(150px, 1fr)); gap: .75rem; margin-bottom: 1rem; }
+.toolbar label { display: grid; gap: .35rem; color: var(--color-muted); font-size: var(--fs-xs); }
+.toolbar input, .toolbar select { min-height: 44px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-white); padding: .65rem .8rem; }
+.tableWrap { overflow-x: auto; background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
+.table { width: 100%; border-collapse: collapse; }
+.table th { position: sticky; top: 0; background: var(--color-surface); color: var(--color-primary-dark); font-size: var(--fs-xs); text-align: left; }
+.table th, .table td { padding: .75rem; border-bottom: 1px solid var(--color-border); }
+.table tbody tr { cursor: pointer; }
+.table tbody tr:hover { background: var(--color-surface); }
+.table td small { display: block; color: var(--color-muted); }
+.empty { padding: 1.25rem; text-align: center; color: var(--color-muted); }
+.pagination { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1rem; }
+.detail { display: grid; gap: 1rem; }
+.detail section { border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 1rem; }
+.detail h3 { color: var(--color-primary-dark); margin-bottom: .5rem; font-size: var(--fs-sm); }
+.detail a { display: block; color: var(--color-accent); }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.emailStatus { padding: .65rem; border-radius: var(--radius-sm); background: var(--color-info-soft); color: var(--color-info); }
+.documentLink { background: transparent; color: var(--color-accent); text-decoration: underline; }
+.dialogField { display: grid; gap: .35rem; color: var(--color-text); font-size: var(--fs-xs); }
+.dialogField input { min-height: 44px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-white); padding: .65rem .8rem; }
+.actionError { color: var(--color-danger); font-size: var(--fs-sm); }
+@media (max-width: 640px) { .toolbar { grid-template-columns: 1fr; } .table th:nth-child(3), .table td:nth-child(3), .table th:nth-child(6), .table td:nth-child(6) { display: none; } }

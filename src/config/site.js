@@ -34,6 +34,7 @@ export const NAV_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },
   { label: 'Route', href: '/route' },
+  { label: 'Festival', href: '/festival' },
   { label: 'Sponsors', href: '/sponsors' },
   { label: 'Expo', href: '/expo' },
   { label: 'Merchandise', href: '/merchandise' },

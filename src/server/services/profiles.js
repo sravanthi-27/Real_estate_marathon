@@ -95,6 +95,11 @@ async function getSessionProfile(token) {
   return data.profiles;
 }
 
+export async function getProfileSessionStatus(token) {
+  const profile = await getSessionProfile(token);
+  return { signedIn: Boolean(profile) };
+}
+
 export async function getProfileDashboard(token) {
   const profile = await getSessionProfile(token);
   if (!profile) throw new ApiError(401, 'Please log in to view your profile.');

@@ -22,6 +22,28 @@ export default function RegisterWizard() {
   const { data, update, hydrated } = useRegistration();
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState({});
+  const [eventStatus, setEventStatus] = useState(null);
+  const [eventStatusError, setEventStatusError] = useState('');
+  const [eventStatusLoading, setEventStatusLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/public/event', { cache: 'no-store' })
+      .then(async (res) => {
+        const body = await res.json();
+        if (!res.ok || !body.ok || !body.data?.pricing) {
+          throw new Error(body.error || 'Could not load registration settings.');
+        }
+        if (active) setEventStatus(body.data);
+      })
+      .catch((error) => {
+        if (active) setEventStatusError(error.message || 'Could not load registration settings.');
+      })
+      .finally(() => {
+        if (active) setEventStatusLoading(false);
+      });
+    return () => { active = false; };
+  }, []);
 
   const def = STEPS[step];
   const cfg = STEP_SCHEMAS[def.id];
@@ -55,7 +77,55 @@ export default function RegisterWizard() {
     goTo(step + 1);
   }
 
-  if (!hydrated) return <div className={`container ${styles.loading}`}>Loading your registration...</div>;
+  if (!hydrated || eventStatusLoading) return <div className={`container ${styles.loading}`}>Loading your registration...</div>;
+  if (eventStatusError || !eventStatus) {
+    return (
+      <section className="section">
+        <div className="container">
+          <div className="card" role="alert">
+            <h2>Registration is temporarily unavailable</h2>
+            <p>{eventStatusError || 'Could not load registration settings. Please refresh and try again.'}</p>
+          </div>
+        </div>
+      </section>
+    );
+  }
+  if (eventStatus && eventStatus.registrationState !== 'open') {
+    let title = 'Registration is currently closed';
+    let message = eventStatus.announcement || 'Please check back for the next registration window.';
+    if (eventStatus.registrationState === 'upcoming') {
+      title = 'Registration is opening soon';
+      message = eventStatus.registrationOpenAt
+        ? `Registration opens on ${new Date(eventStatus.registrationOpenAt).toLocaleString('en-IN')}.`
+        : 'Registration opens soon.';
+    } else if (eventStatus.registrationState === 'closed') {
+      title = 'Registration is closed';
+      message = 'The registration window has closed.';
+    }
+
+    if (eventStatus?.soldOutCategories?.includes(data.personal.category)) {
+      return (
+        <section className="section">
+          <div className="container">
+            <div className="card">
+              <h2>Selected category is sold out</h2>
+              <p>Choose another category or check back if capacity becomes available.</p>
+            </div>
+          </div>
+        </section>
+      );
+    }
+    return (
+      <section className="section">
+        <div className="container">
+          <div className="card">
+            <h2>{title}</h2>
+            <p>{message}</p>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="section">
@@ -63,11 +133,11 @@ export default function RegisterWizard() {
         <Stepper current={step} onSelect={goTo} />
         <div className={`card ${styles.card}`}>
           {def.id === 'participant' && <ParticipantStep errors={errors} />}
-          {def.id === 'family' && <FamilyStep errors={errors} />}
+          {def.id === 'family' && <FamilyStep errors={errors} pricing={eventStatus.pricing} />}
           {def.id === 'community' && <CommunityStep errors={errors} onSkip={skipCommunity} onBack={() => goTo(step - 1)} onContinue={next} />}
           {def.id === 'medical' && <MedicalStep errors={errors} onBack={() => goTo(step - 1)} onContinue={next} />}
           {def.id === 'running' && <RunningStep errors={errors} onBack={() => goTo(step - 1)} onContinue={next} />}
-          {def.id === 'review' && <ReviewPayStep goToStep={goTo} onBack={() => goTo(step - 1)} />}
+          {def.id === 'review' && <ReviewPayStep goToStep={goTo} onBack={() => goTo(step - 1)} pricing={eventStatus.pricing} />}
 
           {def.id !== 'review' && def.id !== 'community' && def.id !== 'medical' && def.id !== 'running' && (
             <footer className={styles.footer}>

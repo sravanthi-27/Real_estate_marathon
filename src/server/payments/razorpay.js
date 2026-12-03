@@ -40,4 +40,37 @@ export const razorpayProvider = {
     if (!secret || !signature) return false;
     return safeEqual(createHmac('sha256', secret).update(rawBody).digest('hex'), signature);
   },
+  async getOrderPayments(orderId) {
+    const { keyId, secret } = creds();
+    const res = await fetch(`${API}/orders/${encodeURIComponent(orderId)}/payments`, {
+      headers: { Authorization: `Basic ${Buffer.from(`${keyId}:${secret}`).toString('base64')}` },
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) throw new ApiError(502, 'Could not reconcile the Razorpay order.', body);
+    return body.items || [];
+  },
+  async getOrder(orderId) {
+    const { keyId, secret } = creds();
+    const res = await fetch(`${API}/orders/${encodeURIComponent(orderId)}`, {
+      headers: { Authorization: `Basic ${Buffer.from(`${keyId}:${secret}`).toString('base64')}` },
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) throw new ApiError(502, 'Could not load the Razorpay order for reconciliation.', body);
+    return body;
+  },
+  async refundPayment(paymentId, amountPaise, reason, idempotencyKey) {
+    const { keyId, secret } = creds();
+    const res = await fetch(`${API}/payments/${encodeURIComponent(paymentId)}/refund`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Basic ${Buffer.from(`${keyId}:${secret}`).toString('base64')}`,
+        'X-Idempotency-Key': idempotencyKey,
+      },
+      body: JSON.stringify({ amount: amountPaise, notes: { reason } }),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) throw new ApiError(502, 'Could not create the Razorpay refund.', body);
+    return body;
+  },
 };

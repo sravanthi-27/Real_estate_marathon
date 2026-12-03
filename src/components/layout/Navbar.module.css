@@ -46,6 +46,10 @@
 .link {
   padding: .35rem 0 .25rem;
   border-bottom: 2px solid transparent;
+  border-top: 0;
+  border-right: 0;
+  border-left: 0;
+  background: transparent;
   color: rgba(255, 255, 255, .92);
   font-size: clamp(.875rem, 1.1vw, .95rem);
   font-weight: var(--fw-semibold);
@@ -54,6 +58,16 @@
   text-transform: uppercase;
   white-space: nowrap;
   transition: color .18s ease, border-color .18s ease;
+}
+
+.nav button.link {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.nav button.link:disabled {
+  cursor: wait;
+  opacity: .7;
 }
 
 .link:hover {
@@ -95,6 +109,21 @@
 
 .nav .mobileCta {
   display: none;
+}
+
+.authError {
+  position: absolute;
+  top: calc(100% + .35rem);
+  right: 1rem;
+  z-index: 51;
+  max-width: min(420px, calc(100vw - 2rem));
+  padding: .55rem .75rem;
+  border: 1px solid #f3b8b8;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  color: #a61b1b;
+  font-size: .8rem;
 }
 
 @keyframes menu-enter {
