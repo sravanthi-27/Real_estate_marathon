@@ -1,0 +1,50 @@
+name: Application scheduled jobs
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+jobs:
+  expire-pending:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '*/5 * * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Expire pending registrations
+        env:
+          APP_BASE_URL: ${{ secrets.APP_BASE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -eu
+          test -n "$APP_BASE_URL" || { echo "Missing APP_BASE_URL secret"; exit 1; }
+          test -n "$CRON_SECRET" || { echo "Missing CRON_SECRET secret"; exit 1; }
+          case "$APP_BASE_URL" in
+            https://*) ;;
+            *) echo "APP_BASE_URL must use https"; exit 1 ;;
+          esac
+          curl --fail --silent --show-error --retry 3 --retry-delay 5 \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "${APP_BASE_URL%/}/api/cron/expire-pending"
+
+  reconcile-payments:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '*/15 * * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Reconcile stale payments
+        env:
+          APP_BASE_URL: ${{ secrets.APP_BASE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -eu
+          test -n "$APP_BASE_URL" || { echo "Missing APP_BASE_URL secret"; exit 1; }
+          test -n "$CRON_SECRET" || { echo "Missing CRON_SECRET secret"; exit 1; }
+          case "$APP_BASE_URL" in
+            https://*) ;;
+            *) echo "APP_BASE_URL must use https"; exit 1 ;;
+          esac
+          curl --fail --silent --show-error --retry 3 --retry-delay 5 \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "${APP_BASE_URL%/}/api/cron/reconcile-payments"

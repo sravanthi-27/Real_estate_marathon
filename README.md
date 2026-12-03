@@ -141,8 +141,7 @@ GET  /api/cron/delete-id-proofs
 The cleanup cron requires `Authorization: Bearer CRON_SECRET`. Payment webhooks remain at `/api/payments/webhook`; public registration, enquiry, newsletter, upload, and payment POST routes are rate-limited.
 
 ## 10. Operations
-- Vercel Cron expires pending registrations every 5 minutes.
-- Vercel Cron reconciles stale payments every 15 minutes.
+- Pending-registration expiry runs every 5 minutes and stale-payment reconciliation every 15 minutes through `.github/workflows/application-crons.yml`. Configure GitHub repository secrets `APP_BASE_URL` (the production site's `https://` origin) and `CRON_SECRET` (the same value configured in Vercel). GitHub Actions may delay scheduled runs during high load; the workflow can also be run manually from the Actions tab.
 - Vercel Cron deletes expired ID proofs daily at 02:00 UTC in batches (up to 5,000 per run). The default retention is 90 days after the event day and is configurable in `/admin/settings`; the event date plus one day and the configured retention period determines eligibility. If the cron reports `hasMore: true`, remaining proofs are handled by later daily runs.
 - Refund bib numbers remain reserved to prevent reuse.
 - Super Admin **Delete runner data** anonymises runner and family PII and removes photos and ID proofs from Storage while retaining payments and bib numbers.
