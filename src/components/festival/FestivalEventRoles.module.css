@@ -42,7 +42,7 @@
   padding: 1rem;
   border: 2px solid #e2e8f0;
   border-radius: 1rem;
-  background: #f8fafc;
+  background: transparent;
   color: #0b193c;
   text-align: left;
   transition: background .2s ease, border-color .2s ease, color .2s ease;
@@ -54,9 +54,9 @@
 
 .activeTab {
   border-color: #d4af37;
-  background: linear-gradient(135deg, #0b193c, #142758);
-  color: #fff;
-  box-shadow: 0 10px 25px -5px rgba(11, 25, 60, .35);
+  background: transparent;
+  color: #0b193c;
+  box-shadow: 0 4px 12px rgba(11, 25, 60, .08);
 }
 
 .tabTop {
@@ -94,7 +94,7 @@
 }
 
 .activeTab small {
-  color: rgba(255, 255, 255, .76);
+  color: #64748b;
 }
 
 .panel {
@@ -102,7 +102,7 @@
   padding: 1.5rem;
   border: 1px solid rgba(11, 25, 60, .14);
   border-radius: 1.25rem;
-  background: #f8fafc;
+  background: transparent;
 }
 
 .panelHeading {
@@ -117,9 +117,10 @@
 .panelEyebrow {
   display: inline-block;
   padding: .3rem .6rem;
+  border: 1px solid #e2e8f0;
   border-radius: 999px;
-  background: #0b193c;
-  color: #f5d061;
+  background: transparent;
+  color: #0b193c;
   font-size: .65rem;
   font-weight: var(--fw-bold);
   letter-spacing: .08em;
@@ -178,8 +179,8 @@
   flex: none;
   place-items: center;
   border-radius: .65rem;
-  background: #0b193c;
-  color: #f5d061;
+  background: #f1f5f9;
+  color: #0b193c;
   font-family: var(--font-heading);
   font-weight: var(--fw-bold);
 }
