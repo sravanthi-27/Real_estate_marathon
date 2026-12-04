@@ -82,14 +82,13 @@ Run the additive Supabase files:
 # Supabase SQL Editor:
 # 1. run supabase/schema.sql
 # 2. run supabase/admin.sql
+# 3. run supabase/rate-limit.sql
 ```
 
 Configure the server-only admin credentials in `.env.local`:
 ```env
 ADMIN_ENCRYPTION_KEY=<unique random 32-byte secret>
 CRON_SECRET=<long random secret>
-UPSTASH_REDIS_REST_URL=https://YOUR-DATABASE.upstash.io
-UPSTASH_REDIS_REST_TOKEN=<upstash rest token>
 ADMIN_ALLOWED_ORIGINS=https://YOUR-DOMAIN
 MAIL_PROVIDER=resend
 RESEND_API_KEY=<resend api key>
@@ -100,7 +99,7 @@ Use either `MAIL_PROVIDER=resend` with `RESEND_API_KEY`, or `MAIL_PROVIDER=sendg
 ```bash
 node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
 ```
-Set `ADMIN_ALLOWED_ORIGINS` to a comma-separated list of trusted origins only when admin requests genuinely use a different origin; entries must be origins without paths. Same-host Origin/Host validation remains enabled. Production must have Upstash credentials; the in-memory limiter is a development fallback.
+Set `ADMIN_ALLOWED_ORIGINS` to a comma-separated list of trusted origins only when admin requests genuinely use a different origin; entries must be origins without paths. Same-host Origin/Host validation remains enabled. Production rate limits use the existing Supabase database; run `supabase/rate-limit.sql` once in the SQL Editor. Local development continues to use an in-memory limiter.
 
 Create the first Super Admin (the script prompts for credentials; `ADMIN_EMAIL` and `ADMIN_PASSWORD` can also be supplied in the environment):
 ```bash

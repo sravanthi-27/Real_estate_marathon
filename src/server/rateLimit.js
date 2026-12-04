@@ -1,13 +1,9 @@
 import 'server-only';
 import { createHash } from 'node:crypto';
 import { ApiError } from './errors';
+import { getAdminClient } from './supabase';
 
 const hits = new Map();
-const redisScript = [
-  "local count = redis.call('INCR', KEYS[1])",
-  "if count == 1 then redis.call('PEXPIRE', KEYS[1], ARGV[1]) end",
-  "return {count, redis.call('PTTL', KEYS[1])}",
-].join('\n');
 
 export function getClientIp(req) {
   const fwd = req.headers.get('x-forwarded-for');
@@ -34,41 +30,17 @@ function enforceMemoryRateLimit(key, limit, windowMs) {
 }
 
 export async function enforceRateLimit(req, bucket, limit, windowMs) {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
   const key = clientKey(req, bucket);
-  if (!url || !token) {
-    if (process.env.NODE_ENV === 'production') {
-      throw new ApiError(503, 'Distributed rate limiting is not configured.');
-    }
+  if (process.env.NODE_ENV !== 'production') {
     enforceMemoryRateLimit(key, limit, windowMs);
     return;
   }
 
-  const redisKey = `rate-limit:${key}`;
-  let response;
-  try {
-    response = await fetch(url, {
-      method: 'POST',
-      headers: {
-        authorization: `Bearer ${token}`,
-        'content-type': 'application/json',
-      },
-      body: JSON.stringify(['EVAL', redisScript, '1', redisKey, String(windowMs)]),
-      cache: 'no-store',
-    });
-  } catch (error) {
-    throw new ApiError(503, 'Rate limiting service is unavailable.', error);
-  }
-  if (!response.ok) throw new ApiError(503, 'Rate limiting service is unavailable.');
-
-  let payload;
-  try {
-    payload = await response.json();
-  } catch (error) {
-    throw new ApiError(503, 'Rate limiting service returned an invalid response.', error);
-  }
-  const count = Number(payload?.result?.[0]);
+  const { data: count, error } = await getAdminClient().rpc('consume_api_rate_limit', {
+    p_key: key,
+    p_window_ms: windowMs,
+  });
+  if (error) throw new ApiError(503, 'Rate limiting service is unavailable.', error);
   if (!Number.isInteger(count) || count < 1) {
     throw new ApiError(503, 'Rate limiting service returned an invalid response.');
   }
