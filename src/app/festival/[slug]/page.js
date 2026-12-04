@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
 import Img from '@/components/ui/Img';
 import CtaStrip from '@/components/shared/CtaStrip';
+import FestivalEventRoles from '@/components/festival/FestivalEventRoles';
 import { FESTIVAL_EVENTS, getEvent } from '@/data/festival';
 import styles from './FestivalEvent.module.css';
 
@@ -15,16 +15,10 @@ export function generateMetadata({ params }) {
   return { title: event.title, description: event.overview };
 }
 
-export default function FestivalEventPage({ params }) {
+export default function FestivalEventPage({ params, searchParams }) {
   const event = getEvent(params.slug);
   if (!event) notFound();
-
-  const roleLabels = {
-    participants: 'Participants',
-    visitors: 'Visitors',
-    vendors: 'Vendors & Exhibitors',
-    sponsors: 'Sponsors',
-  };
+  const initialRole = event.roles[searchParams?.role] ? searchParams.role : 'participants';
 
   return (
     <>
@@ -56,28 +50,9 @@ export default function FestivalEventPage({ params }) {
             <p>{event.overview}</p>
           </div>
 
-          {Object.entries(event.roles).map(([role, data]) => (
-            <section className={styles.roleSection} key={role}>
-              <div className={styles.roleHeading}>
-                <span>{roleLabels[role]}</span>
-                <h2>{data.headline}</h2>
-                <p>{data.subtext}</p>
-              </div>
-              <div className={styles.roleGrid}>
-                {data.cards.map((card) => (
-                  <article key={card.title}>
-                    <h3>{card.title}</h3>
-                    <p>{card.detail}</p>
-                  </article>
-                ))}
-              </div>
-              <Link className={styles.cta} href={role === 'sponsors' ? '/contact' : role === 'visitors' ? '/register' : role === 'vendors' ? '/contact' : '/register'}>
-                {data.ctaLabel} <span aria-hidden="true">→</span>
-              </Link>
-            </section>
-          ))}
         </div>
       </section>
+      <FestivalEventRoles event={event} initialRole={initialRole} />
       <CtaStrip variant="sponsor" />
     </>
   );

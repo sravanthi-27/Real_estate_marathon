@@ -318,9 +318,9 @@
 }
 
 .sponsorStrip {
-  width: min(1050px, calc(100% - 30px));
+  width: 100%;
   min-height: 180px;
-  margin: 24px auto 20px;
+  margin: 24px 0 20px;
   border: 1px solid #dce5f1;
   border-radius: 6px;
   background: #e8eff8;
@@ -395,7 +395,7 @@
 @media (max-width: 760px) {
   .sponsorStrip {
     min-height: 0;
-    margin: 18px auto;
+    margin: 18px 0;
   }
 
   .sponsorStrip .runner {

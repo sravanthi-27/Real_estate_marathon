@@ -42,14 +42,11 @@ export const partnerWithPurpose = {
 export const sponsorshipCategories = {
   title: 'Sponsorship Categories',
   rows: [
-    { key: 'title', icon: 'crown', label: 'Title Sponsor', value: '₹25,00,000+' },
-    { key: 'powered', icon: 'zap', label: 'Powered By Sponsor', value: '₹15,00,000+' },
-    { key: 'platinum', icon: 'medal', label: 'Platinum Sponsor', value: '₹10,00,000+' },
-    { key: 'gold', icon: 'award', label: 'Gold Sponsor', value: '₹5,00,000+' },
-    { key: 'silver', icon: 'ribbon', label: 'Silver Sponsor', value: '₹3,00,000+' },
-    { key: 'bronze', icon: 'shield', label: 'Bronze Sponsor', value: '₹1,50,000+' },
-    { key: 'supporting', icon: 'handshake', label: 'Supporting Partner', value: '₹75,000+' },
-    { key: 'inkind', icon: 'gift', label: 'In-Kind Sponsor', value: 'Customized' },
+    { key: 'title', icon: 'crown', label: 'Title Sponsor', value: '₹2.50 Cr' },
+    { key: 'powered', icon: 'zap', label: 'Powered By Sponsor', value: '₹1.25 Cr' },
+    { key: 'platinum', icon: 'medal', label: 'Co-Sponsor', value: '₹60 Lakhs' },
+    { key: 'gold', icon: 'award', label: 'Associate Sponsor', value: '₹25 Lakhs' },
+    { key: 'supporting', icon: 'handshake', label: 'Supporting Partner', value: '₹5 Lakhs' },
   ],
 };
 
@@ -71,6 +68,6 @@ export const sponsorFormFields = [
   { name: 'organisation', label: 'Company', required: true },
   { name: 'email', label: 'Email', type: 'email', required: true },
   { name: 'phone', label: 'Mobile', type: 'tel' },
-  { name: 'tier', label: 'Sponsorship interest', type: 'select', options: ['Title Sponsor', 'Presented By', 'Platinum', 'Gold', 'Silver', 'Bronze', 'Supporting Partner', 'Media Partner'], required: true },
+  { name: 'tier', label: 'Sponsorship interest', type: 'select', options: ['Title Sponsor', 'Powered By Sponsor', 'Co-Sponsor', 'Associate Sponsor', 'Supporting Partner'], required: true },
   { name: 'message', label: 'Tell us about your goals', type: 'textarea', span: 2 },
 ];

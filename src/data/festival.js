@@ -7,7 +7,7 @@
 //   - Tailwind class strings (badgeColor, heroGradient, cardStyle, accent,
 //     badgeClass) are replaced by semantic keys (theme / variant / tone) that
 //     map to CSS tokens in src/styles/styles.css.
-//   - Unsplash hotlinks replaced by local image slots under /public/images/festival/.
+//   - Event hero images use the Unsplash sources from the concept HTML.
 //   - FESTIVAL_STALL_TIERS and PILLAR_PACKAGES were inline <option> values in
 //     the concept; they are structured here with ids (server never trusts raw prices).
 //
@@ -16,11 +16,10 @@
 //      (Rs 699-1,499) but the concept's own forms/Zumba text say 3K/5K/10K/21K.
 //      The live registration (src/lib/pricing.js) must NOT be changed by this data.
 //   2. Route length: concept 42.195K / 844 pillars vs existing /route page 21.097 km.
-//   3. Sponsor tier prices here (Rs 5L - 2.5 Cr) differ from src/data/sponsors.js.
-//   4. "Grand Island Pavilion" Rs 75,000 exists in concept forms but not in
+//   3. "Grand Island Pavilion" Rs 75,000 exists in concept forms but not in
 //      the vendor cards text (only Rs 25,000 / 40,000 are described there).
-//   5. Full-route pillars fixed at Rs 65,00,000 vs per-km rates (1.5L-2.5L / km).
-//   6. Event slugs: marathon, zumba, expo, flea, grub, folktronica.
+//   4. Full-route pillars fixed at Rs 65,00,000 vs per-km rates (1.5L-2.5L / km).
+//   5. Event slugs: marathon, zumba, expo, flea, grub, folktronica.
 // ============================================================================
 
 export const FESTIVAL_EVENTS = [
@@ -34,7 +33,7 @@ export const FESTIVAL_EVENTS = [
     "timing": "5:30 AM – 8:30 AM",
     "zone": "People’s Plaza / Necklace Road via Cable Bridge to Gachibowli Stadium",
     "theme": "orange",
-    "heroImage": "/images/festival/marathon/hero.jpg",
+    "heroImage": "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=1400&q=80",
     "stats": [
       {
         "label": "Race Categories",
@@ -147,7 +146,7 @@ export const FESTIVAL_EVENTS = [
     "timing": "8:00 AM – 10:30 AM",
     "zone": "Central Stadium Concert Stage & Turf Arena",
     "theme": "pink",
-    "heroImage": "/images/festival/zumba/hero.jpg",
+    "heroImage": "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1400&q=80",
     "stats": [
       {
         "label": "Master Trainers",
@@ -248,7 +247,7 @@ export const FESTIVAL_EVENTS = [
     "timing": "10:00 AM – 7:00 PM",
     "zone": "Air-Conditioned International Pavilion Halls",
     "theme": "gold",
-    "heroImage": "/images/festival/expo/hero.jpg",
+    "heroImage": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=80",
     "stats": [
       {
         "label": "Elite Stall Range",
@@ -361,7 +360,7 @@ export const FESTIVAL_EVENTS = [
     "timing": "11:00 AM – 9:30 PM",
     "zone": "Heritage Courtyard & Stadium Promenade",
     "theme": "amber",
-    "heroImage": "/images/festival/flea/hero.jpg",
+    "heroImage": "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1400&q=80",
     "stats": [
       {
         "label": "Curated Pop-Ups",
@@ -462,7 +461,7 @@ export const FESTIVAL_EVENTS = [
     "timing": "10:00 AM – 10:30 PM",
     "zone": "Deccani Culinary Plaza & Shaded Picnic Lawns",
     "theme": "red",
-    "heroImage": "/images/festival/grub/hero.jpg",
+    "heroImage": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1400&q=80",
     "stats": [
       {
         "label": "Culinary Counters",
@@ -563,7 +562,7 @@ export const FESTIVAL_EVENTS = [
     "timing": "6:30 PM – 11:00 PM",
     "zone": "Gachibowli Stadium Grand Concert Arena",
     "theme": "sunset",
-    "heroImage": "/images/festival/folktronica/hero.jpg",
+    "heroImage": "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1400&q=80",
     "stats": [
       {
         "label": "Genre Fusion",
@@ -854,21 +853,24 @@ export const FESTIVAL_STALL_TIERS = [
     "name": "Standard Festival Stall",
     "price": 25000,
     "priceFormatted": "₹25,000",
-    "unit": "Single Event Day"
+    "unit": "Single Event Day",
+    "description": "3m x 3m Octanorm / Pagoda booth with fascia, table, 2 chairs and power."
   },
   {
     "id": "prime-corner",
     "name": "Prime Corner Stall",
     "price": 40000,
     "priceFormatted": "₹40,000",
-    "unit": "Single Event Day"
+    "unit": "Single Event Day",
+    "description": "Two-side-open, high-footfall intersection stall with extra branding."
   },
   {
     "id": "grand-island",
     "name": "Grand Island Pavilion",
     "price": 75000,
     "priceFormatted": "₹75,000",
-    "unit": "Single Event Day"
+    "unit": "Single Event Day",
+    "description": "Four-side-open, single-day flagship pavilion for scale models and lounges."
   }
 ];
 

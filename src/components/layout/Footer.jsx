@@ -11,7 +11,7 @@ const footerLinks = [
     { label: 'Home', href: '/' },
     { label: 'About', href: '/about' },
     { label: 'Route', href: '/route' },
-    { label: 'Festival', href: '/festival' },
+    { label: 'Events', href: '/events' },
     { label: 'Sponsors', href: '/sponsors' },
   ],
   [

@@ -24,7 +24,7 @@ export default function CtaStrip({ variant = 'default' }) {
             </h2>
           )}
           <div className={styles.actions}>
-            <Button href="/sponsors#sponsor-form" className={styles.button}>
+            <Button href="/sponsors#sponsor-enquiry" className={styles.button}>
               {isSponsor ? 'Get in Touch' : 'Become a Sponsor'} <span aria-hidden="true">→</span>
             </Button>
             {!isSponsor && (
