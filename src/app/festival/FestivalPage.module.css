@@ -393,10 +393,6 @@
   text-transform: uppercase;
 }
 
-.eventCard:hover .eventLink {
-  background: #f25008;
-}
-
 .stalls {
   background: var(--color-white);
   color: var(--color-text);
