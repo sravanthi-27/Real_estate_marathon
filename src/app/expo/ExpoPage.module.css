@@ -1,6 +1,6 @@
 .hero {
   width: 100%;
-  aspect-ratio: 3;
+  aspect-ratio: 8 / 3;
 }
 
 .hero img {
@@ -337,7 +337,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: 22px 14px;
+  padding: 12px 14px 8px;
   background: #ff590a;
   color: #fff;
   text-align: center;
@@ -355,7 +355,7 @@
 }
 
 .bookCard p {
-  margin: 7px 0 22px;
+  margin: 5px 0 8px;
   color: #fff;
   font-family: var(--font-main);
   font-size:  calc(var(--content-font-scale) * 10px);
@@ -386,7 +386,7 @@
 }
 
 .bookCard > span {
-  margin-top: 9px;
+  margin-top: 2px;
   color: #fff;
   font-family: var(--font-main);
   font-size:  calc(var(--content-font-scale) * 9px);
@@ -403,8 +403,8 @@
 }
 
 .gallerySection {
-  padding: 0 0 24px;
-  background: #f7f8fc;
+  padding: 40px 0 24px;
+  background: #fff;
 }
 
 .galleryCard {
@@ -412,7 +412,7 @@
   min-width: 0;
   overflow: hidden;
   margin: 0;
-  aspect-ratio: 1.47;
+  aspect-ratio: 16 / 9;
   border-radius: 7px;
   background: #081a39;
 }
@@ -604,6 +604,6 @@
   }
 
   .gallerySection {
-    padding-block: 14px 20px;
+    padding-block: 24px 20px;
   }
 }

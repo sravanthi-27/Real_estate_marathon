@@ -23,7 +23,7 @@ export default function FestivalEventPage({ params, searchParams }) {
   return (
     <>
       <section className={styles.hero}>
-        <Img src={event.heroImage} alt="" className={styles.heroImage} loading="eager" />
+        <Img src={event.heroImage} alt="" className={styles.heroImage} loading="eager" contain={false} />
         <div className={styles.heroOverlay}>
           <div className="container">
             <span className={styles.number}>{event.number}</span>

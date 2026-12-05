@@ -4,7 +4,7 @@
 
 .hero {
   width: 100%;
-  aspect-ratio: 2.67;
+  aspect-ratio: 1920 / 764;
 }
 
 .hero img {
@@ -673,10 +673,6 @@
 }
 
 @media (max-width: 560px) {
-  .hero {
-    aspect-ratio: 1.8;
-  }
-
   .mapSection {
     padding: 14px 0;
   }

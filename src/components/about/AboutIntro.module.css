@@ -15,7 +15,7 @@
 .img {
   width: 100%;
   height: auto;
-  aspect-ratio: 422 / 306;
+  aspect-ratio: 1;
   border-radius: 7px;
 }
 
@@ -121,10 +121,6 @@
     min-height: 0;
   }
 
-  .img {
-    height: 260px;
-  }
-
   .content {
     margin: 0;
   }
@@ -146,7 +142,7 @@
   }
 
   .img {
-    height: min(80vw, 320px);
-    aspect-ratio: auto;
+    height: auto;
+    aspect-ratio: 1;
   }
 }

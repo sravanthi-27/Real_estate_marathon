@@ -17,8 +17,8 @@ export default function FestivalPage() {
         <div className={`container ${styles.heroLayout}`}>
           <div className={styles.heroMain}>
             <div className={styles.heroImages} aria-hidden="true">
-              <Img src={FESTIVAL_EVENTS[0].heroImage} alt="" className={styles.heroImage} />
-              <Img src={FESTIVAL_EVENTS[5].heroImage} alt="" className={styles.heroImage} />
+              <Img src={FESTIVAL_EVENTS[0].heroImage} alt="" className={styles.heroImage} contain={false} />
+              <Img src={FESTIVAL_EVENTS[5].heroImage} alt="" className={styles.heroImage} contain={false} />
             </div>
             <div className={styles.heroOverlay} />
             <div className={styles.heroCopy}>
@@ -75,7 +75,11 @@ export default function FestivalPage() {
           <div className={styles.eventGrid}>
             {FESTIVAL_EVENTS.map((event) => (
               <article className={styles.eventCard} key={event.id}>
-                <Img src={event.heroImage} alt="" className={styles.eventImage} />
+                <Img
+                  src={event.heroImage}
+                  alt=""
+                  className={event.slug === 'grub' ? `${styles.eventImage} ${styles.portraitEventImage}` : styles.eventImage}
+                />
                 <div className={styles.eventBody}>
                   <span className={styles.eventNumber}>{event.number}</span>
                   <p className={styles.eventTiming}>{event.timing}</p>

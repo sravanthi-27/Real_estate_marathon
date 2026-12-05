@@ -24,7 +24,7 @@ function ImageContent({ src, alt, contain, loading }) {
 }
 
 /** Uses generated WebP assets when available and falls back to the original source. */
-export default function Img({ src, alt = '', className = '', style, contain = false, loading = 'lazy' }) {
+export default function Img({ src, alt = '', className = '', style, contain = true, loading = 'lazy' }) {
   return (
     <div className={cn('img-slot', className)} style={style}>
       <ImageContent key={src} src={src} alt={alt} contain={contain} loading={loading} />

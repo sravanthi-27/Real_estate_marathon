@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import Img from '@/components/ui/Img';
 import Icon from '@/components/ui/Icon';
 import Countdown from '@/components/ui/Countdown';
@@ -31,7 +32,7 @@ export default function HomeHero() {
         <p className={styles.priceLabel}>Price for any marathon category is</p>
         <p className={styles.price}>₹99</p>
         <p className={styles.participants}>Per participant or family</p>
-        <a className={styles.register} href="/register">Register Now <span aria-hidden="true">›</span></a>
+        <Link className={styles.register} href="/register">Register Now <span aria-hidden="true">›</span></Link>
         <p className={styles.medical}><Icon name="heart-pulse" size={12} /> Medical Included</p>
       </div>
     </section>

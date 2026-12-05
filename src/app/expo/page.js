@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import SplitSection from '@/components/shared/SplitSection';
 import IconCardGrid from '@/components/shared/IconCardGrid';
 import CtaStrip from '@/components/shared/CtaStrip';
@@ -62,7 +63,7 @@ export default function ExpoPage() {
           <article className={styles.bookCard}>
             <h2>Be a part of<br />Hyderabad&apos;s biggest<br />real estate expo</h2>
             <p>Showcase. Connect. Grow.</p>
-            <a href="/contact">Book your stall now</a>
+            <Link href="/contact">Book your stall now</Link>
             <span>Limited Stalls Available!</span>
           </article>
         </div>

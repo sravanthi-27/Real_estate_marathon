@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Award } from 'lucide-react';
 import styles from './Leaderboard.module.css';
 
@@ -17,7 +18,7 @@ export default function Leaderboard({ title, description, columns, rows }) {
           ))}
         </tbody>
       </table>
-      <a className={styles.fullLeaderboard} href="/merchandise#community-leaderboard">View Full Leaderboard</a>
+      <Link className={styles.fullLeaderboard} href="/merchandise#community-leaderboard">View Full Leaderboard</Link>
     </article>
   );
 }

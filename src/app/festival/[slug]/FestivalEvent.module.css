@@ -29,6 +29,10 @@
   padding: 3.5rem 0;
 }
 
+.heroOverlay :global(.container) {
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
 .number {
   display: inline-grid;
   width: 58px;

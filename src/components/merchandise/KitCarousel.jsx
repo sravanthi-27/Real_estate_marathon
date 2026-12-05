@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
+import Link from 'next/link';
 import Img from '@/components/ui/Img';
 import Icon from '@/components/ui/Icon';
 import { communityKits } from '@/data/merchandise';
@@ -47,9 +48,9 @@ export default function KitCarousel({ className = '' }) {
                 <Img src={k.src} alt={`${k.name} community jersey`} className={styles.img} />
                 <span className={styles.registered}>Residents Registered</span>
                 <strong className={styles.count}>{k.count}</strong>
-                <a className={styles.registerButton} href="/register">
+                <Link className={styles.registerButton} href="/register">
                   Register through<br />community
-                </a>
+                </Link>
             </article>
           ))}
           </div>
@@ -62,7 +63,7 @@ export default function KitCarousel({ className = '' }) {
             <Icon name="chevron-right" size={16} />
           </button>
         </div>
-        <a className={styles.viewAll} href="/register">View All Communities</a>
+        <Link className={styles.viewAll} href="/register">View All Communities</Link>
       </div>
     </section>
   );
