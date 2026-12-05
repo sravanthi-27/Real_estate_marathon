@@ -9,6 +9,14 @@ import styles from './KitCarousel.module.css';
 export default function KitCarousel({ className = '' }) {
   const trackRef = useRef(null);
 
+  const scrollTrack = (direction) => {
+    const track = trackRef.current;
+    const card = track?.firstElementChild;
+    if (!track || !card) return;
+    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
+    track.scrollBy({ left: direction * (card.getBoundingClientRect().width + gap), behavior: 'smooth' });
+  };
+
   return (
     <section className={`section section--white ${styles.section} ${className}`}>
       <div className="container">
@@ -25,7 +33,7 @@ export default function KitCarousel({ className = '' }) {
             type="button"
             className={`${styles.arrow} ${styles.arrowLeft}`}
             aria-label="Previous communities"
-            onClick={() => trackRef.current?.scrollBy({ left: -133, behavior: 'smooth' })}
+            onClick={() => scrollTrack(-1)}
           >
             <Icon name="chevron-left" size={16} />
           </button>
@@ -49,7 +57,7 @@ export default function KitCarousel({ className = '' }) {
             type="button"
             className={`${styles.arrow} ${styles.arrowRight}`}
             aria-label="Next communities"
-            onClick={() => trackRef.current?.scrollBy({ left: 133, behavior: 'smooth' })}
+            onClick={() => scrollTrack(1)}
           >
             <Icon name="chevron-right" size={16} />
           </button>

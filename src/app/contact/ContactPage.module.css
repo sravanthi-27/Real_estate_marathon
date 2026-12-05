@@ -149,8 +149,8 @@
   position: relative;
   left: 50%;
   width: min(1280px, calc(125% - 32px));
-  margin-top: 24px;
-  padding: 0 0 12px;
+  margin-top: 36px;
+  padding: 0 0 18px;
   box-sizing: border-box;
   transform: translateX(-50%);
   background: #f4f5f7;
@@ -162,7 +162,7 @@
   max-width: none;
   flex-direction: column;
   align-items: center;
-  padding: 22px 24px;
+  padding: 33px 36px;
   border: 1px solid #e1e8f0;
   border-radius: 11px;
   background: #fff;
@@ -171,24 +171,64 @@
 }
 
 .departmentContainer :global([class*="SectionTitle_wrap"]) {
-  margin-bottom: 19px;
+  margin-bottom: 28.5px;
 }
 
 .departmentContainer :global([class*="SectionTitle_title"]) {
   margin: 0;
   color: #0b1f44;
   font-family: var(--font-heading);
-  font-size: calc(var(--content-font-scale) * 16px);
+  font-size: calc(var(--content-font-scale) * 24px);
   font-weight: 700;
   letter-spacing: .4px;
-  line-height: 20px;
+  line-height: 30px;
 }
 
 .departmentContainer :global([class*="SectionTitle_title"])::after {
-  width: 52px;
-  height: 2px;
-  margin-top: 2px;
+  width: 78px;
+  height: 3px;
+  margin-top: 3px;
   background: #ff5722;
+}
+
+.departmentContainer :global([class*="ContactCards_grid"]) {
+  max-width: 1422px;
+  gap: 18px;
+}
+
+.departmentContainer :global([class*="ContactCards_card"]) {
+  min-height: 175.5px;
+  padding: 15px 10.5px;
+}
+
+.departmentContainer :global([class*="ContactCards_icon"]) {
+  width: 45px;
+  height: 45px;
+  flex-basis: 45px;
+  margin-bottom: 9px;
+}
+
+.departmentContainer :global([class*="ContactCards_icon"] svg) {
+  width: 19.5px;
+  height: 19.5px;
+}
+
+.departmentContainer :global([class*="ContactCards_title"]) {
+  min-height: 18px;
+  margin-bottom: 7.5px;
+  font-size: calc(var(--content-font-scale) * 13.5px);
+  line-height: 18px;
+}
+
+.departmentContainer :global([class*="ContactCards_phone"]) {
+  margin-bottom: 6px;
+  font-size: calc(var(--content-font-scale) * 12px);
+  line-height: 16.5px;
+}
+
+.departmentContainer :global([class*="ContactCards_email"]) {
+  font-size: calc(var(--content-font-scale) * 11.25px);
+  line-height: 15px;
 }
 
 .contactGrid {
@@ -375,17 +415,19 @@
   }
 
   .departmentSection {
-    width: calc(125% - 32px);
-    margin-top: 24px;
-    padding-bottom: 12px;
+    left: 0;
+    width: 100%;
+    margin-top: 36px;
+    padding-bottom: 18px;
+    transform: none;
   }
 
   .departmentContainer {
-    padding: 18px 16px;
+    padding: 27px 24px;
   }
 
   .departmentContainer :global([class*="SectionTitle_wrap"]) {
-    margin-bottom: 16px;
+    margin-bottom: 24px;
   }
 
   .organizedSection {

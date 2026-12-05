@@ -66,9 +66,9 @@ export default function Navbar() {
   return (
     <header className={styles.header}>
       <div className={cn('container', styles.inner)}>
-        <Link href="/landing" className={styles.logo} aria-label={`${SITE.name} home`}>
+        <div className={styles.logo}>
           <Img src={images.common.logo} alt={SITE.name} contain className={styles.logoImage} />
-        </Link>
+        </div>
         <nav id="main-navigation" className={cn(styles.nav, open && styles.open)} aria-label="Main">
           {NAV_LINKS.filter((link) => link.href !== '/login').map((l) => (
             <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className={cn(styles.link, isActive(l.href) && styles.active)}>{l.label}</Link>
