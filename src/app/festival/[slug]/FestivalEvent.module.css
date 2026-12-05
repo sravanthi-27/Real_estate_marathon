@@ -3,7 +3,7 @@
   min-height: 480px;
   overflow: hidden;
   border-bottom: 4px solid #d4af37;
-  background: var(--color-white);
+  background: #f5f2fa;
   color: var(--color-primary-dark);
 }
 
@@ -17,7 +17,7 @@
 
 .heroImage img {
   object-fit: cover;
-  opacity: .08;
+  opacity: .16;
 }
 
 .heroOverlay {
@@ -30,6 +30,7 @@
 }
 
 .heroOverlay :global(.container) {
+  max-width: 80vw;
   padding-inline: clamp(1rem, 4vw, 3rem);
 }
 
@@ -141,7 +142,9 @@
 @media (max-width: 600px) {
   .hero,
   .heroOverlay { min-height: 390px; }
+  .hero { margin-inline: 1rem; }
   .heroOverlay { padding: 2.5rem 0; }
+  .heroOverlay :global(.container) { max-width: none; }
   .hero h1 { font-size: 2.65rem; }
   .stats { grid-template-columns: 1fr; }
   .content { padding: 2.5rem 0; }

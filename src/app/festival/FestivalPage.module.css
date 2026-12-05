@@ -276,8 +276,8 @@
   background: transparent;
 }
 
-.portraitEventImage {
-  aspect-ratio: 1400 / 1594;
+.foodEventImage {
+  background: #080604;
 }
 
 .eventBody {

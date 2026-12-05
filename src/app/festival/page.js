@@ -78,7 +78,7 @@ export default function FestivalPage() {
                 <Img
                   src={event.heroImage}
                   alt=""
-                  className={event.slug === 'grub' ? `${styles.eventImage} ${styles.portraitEventImage}` : styles.eventImage}
+                  className={event.slug === 'grub' ? `${styles.eventImage} ${styles.foodEventImage}` : styles.eventImage}
                 />
                 <div className={styles.eventBody}>
                   <span className={styles.eventNumber}>{event.number}</span>
