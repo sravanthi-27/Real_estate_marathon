@@ -4,7 +4,6 @@ import Link from 'next/link';
 import Img from '@/components/ui/Img';
 import Icon from '@/components/ui/Icon';
 import Countdown from '@/components/ui/Countdown';
-import { EVENT } from '@/config/site';
 import { images } from '@/config/images';
 import styles from './HomeHero.module.css';
 
@@ -12,12 +11,16 @@ export default function HomeHero() {
   const [event, setEvent] = useState(null);
   useEffect(() => {
     fetch('/api/public/event', { cache: 'no-store' })
-      .then((res) => res.json())
-      .then((body) => body.data && setEvent(body.data))
-      .catch(() => {});
+      .then((res) => {
+        if (!res.ok) throw new Error(`Event settings request failed (${res.status}).`);
+        return res.json();
+      })
+      .then((body) => {
+        if (!body?.data?.eventStart) throw new Error('Event settings response did not include an event start date.');
+        setEvent(body.data);
+      })
+      .catch((error) => console.error('Could not load public event settings.', error));
   }, []);
-  const target = event?.eventStart || EVENT.startISO;
-  const serverNow = event?.serverNow;
   return (
     <section className={styles.hero} aria-labelledby="home-hero-title">
       <h1 id="home-hero-title" className="sr-only">Real Estate Marathon</h1>
@@ -27,7 +30,11 @@ export default function HomeHero() {
         className={styles.banner}
         loading="eager"
       />
-      <Countdown target={target} serverNow={serverNow} className={styles.liveCountdown} />
+      {event?.eventStart ? (
+        <Countdown target={event.eventStart} serverNow={event.serverNow} className={styles.liveCountdown} />
+      ) : (
+        <div className={styles.countdownPlaceholder} aria-hidden="true" />
+      )}
       <div className={styles.registerCard}>
         <p className={styles.priceLabel}>Price for any marathon category is</p>
         <p className={styles.price}>₹99</p>
